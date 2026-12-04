@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "controller": "Bally Astrocade",
+  "controller_id_decimal": 42,
+  "controller_id_hex": "0x2A",
+  "profile_selection": "manual; native Bally is status-zero default",
+  "sources": [
+    {
+      "url": "https://bliss-box.com/pages/integration",
+      "role": "GET_CONTROLLER_STATUS byte0ID,1..3buttons,4..11analog,12HAT"
+    },
+    {
+      "url": "https://docs.google.com/document/d/12XpxrmKYx_jgfEPyw-O2zex1kTQZZ-NSBdLO2RQPRzM/edit",
+      "role": "Official controller enum: PADDLES41/BALLY42/ATARI_KEYPAD43"
+    },
+    {
+      "url": "https://github.com/ulao/DeviceBuddy/blob/ebebde02951e61784d5d69d52e54f45d07fdb6ca/bliss_box_api.js",
+      "role": "BlissBox_lookUpName(42)=bally, sourced from controller-type API feature0x11; no core-specific enum"
+    },
+    {
+      "url": "https://github.com/ulao/DeviceBuddy/blob/ebebde02951e61784d5d69d52e54f45d07fdb6ca/controllers/bally.layout",
+      "role": "Input HID layout without controller-ID header: triggerbyte0bit0, dialbyte10, HATbyte11"
+    },
+    {
+      "url": "https://github.com/ulao/DeviceBuddy/blob/ebebde02951e61784d5d69d52e54f45d07fdb6ca/device_api.js",
+      "role": "Input layout consumes raw HID payload; controller ID read separately via feature0x11"
+    }
+  ],
+  "native_mapping": {
+    "trigger": {
+      "llapi_report_byte": 1,
+      "bit": 0,
+      "core_joystick_bit": 4
+    },
+    "directions": {
+      "llapi_report_byte": 12,
+      "hat": "0Up,1UpRight,2Right,3DownRight,4Down,5DownLeft,6Left,7UpLeft; every other full-byte value neutral",
+      "core_bits": "U3/D2/L1/R0"
+    },
+    "dial": {
+      "llapi_report_byte": 11,
+      "adapter_analog_bits": "63:56",
+      "core_value": "unchanged unsigned8bit; no threshold/clamp/quantization"
+    }
+  },
+  "raw_alternatives": {
+    "analog": "Any nonreserved valid ID, button0trigger,HATdirections,bit5Start for Down+Start+trigger menu chord, mainX reportbyte4 maps bitwise-inverted to native paddle (same direction as native USB Left Stick X after unsigned-to-signed conversion).",
+    "digital": "Same digital controls; retain native USB paddle selector for this player."
+  },
+  "nes_audit_note": "Old NES_MiSTer uses IDs41/42/30/7 as alternative paddle sources and reads adapter analog63:56. This is a supported-peripheral group, not a list of NES identities; Bally42 is consistent.",
+  "hardware_claims": {
+    "physical_controller_tested": false,
+    "blisster_adapter_tested": false,
+    "dial_polarity_and_range_calibrated": false,
+    "note": "Native dial byte is preserved exactly. Verify cable/firmware detection, endpoints, center, physical turning direction and extension recommendation on actual hardware."
+  },
+  "firmware_implementation_copied": false
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "upstream_repository": "MiSTer-devel/Astrocade_MiSTer",
+  "upstream_branch": "master",
+  "upstream_commit": "5173e5078933769095813ce8edb7fd2f574755cf",
+  "upstream_tree": "80b458f4d01e51cfa5aa55c95477ccfae5f00d84",
+  "upstream_commit_date": "2026-06-03T20:45:39Z",
+  "driver_version": "1.2",
+  "llapi_reference_repository": "MiSTer-LLAPI/ColecoVision_MiSTer",
+  "llapi_reference_commit": "1525e35196f2dfbcb25159abe736af930f2d9dd1",
+  "llapi_reference_role": "Reviewed working canonical driver/adapter/mailbox/build-evidence implementation; not an Astrocade ancestor",
+  "target_repository": "MiSTer-LLAPI/Astrocade_MiSTer",
+  "target_branch": "feature/llapi12-default-on",
+  "default_profiles": {
+    "P1": 0,
+    "P2": 0,
+    "name": "Bally LLAPI",
+    "status_fields": [
+      "21:20",
+      "23:22"
+    ]
+  },
+  "cdc": {
+    "bits": 30,
+    "ports": 2,
+    "net_bounds": 66,
+    "net_bound_ns": 8.0,
+    "physical_full_path_all_corner_status": "pending"
+  },
+  "destination": "_SNAC+LLAPI Enhanced/_Experimental",
+  "qsf_change": "Only LAST_QUARTUS_VERSION changes from17.0.2 Standard Edition to17.0.2 Lite Edition; native source is otherwise preserved outside the reviewed top/QIP additions.",
+  "quartus_contract": {
+    "version": "17.0.2 Build 602 Lite Edition",
+    "image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce"
+  },
+  "hardware_validation": "pending",
+  "physical_cdc_validation": "pending",
+  "source_only": true,
+  "publication": "not_performed",
+  "legacy_llapi_commit": null,
+  "default_llapi_enabled": true,
+  "osd_banner": "LLAPI 1.2 - Default On"
+}
