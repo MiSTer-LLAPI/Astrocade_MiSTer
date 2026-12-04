@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "reference_repository": "MiSTer-LLAPI/ColecoVision_MiSTer",
+  "reference_commit": "1525e35196f2dfbcb25159abe736af930f2d9dd1",
+  "role": "shared reviewed implementation; not Astrocade history",
+  "byte_identical": {
+    "llapi/rtl/llapi_protocol.sv": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a",
+    "llapi/rtl/llapi_controller_port.sv": "c049811ae75104598d4872e109aef84447cbd41024aec600795968194fb48e75",
+    "rtl/llapi_snapshot_cdc.sv": "8ea0b26b738940fc15382c4b032257bb2400003644f874b7f04abd80d9361c27",
+    "llapi/tests/llapi_test_peer.sv": "dd01fb3c54b78aad27de09fd83f7cfb5fc7376b4eb82b10fd5522eb0b5ce6b77",
+    "llapi/tests/tb_llapi12_port.sv": "38e551c7ba626255b8b1b6797834e6a1ba77f9195f83fc6b1127515854692eb3",
+    "llapi/tests/tb_snapshot_cdc.sv": "f547391f5883f95b42caaf0000e8dbe13985e61d07c87cc2c96feba890656400"
+  },
+  "adapted_helpers": {
+    "llapi/build_helpers/evidence.py": {
+      "sha256": "547adb54f563a328444b5fa101ecd174bd833d8a7ac1c8b7aec2e7b369dacc17",
+      "reference_sha256": "f91c44bdb9f807211484c0ffa4f0df550f5567d4b90961369dfeb2eddbf7a82e"
+    },
+    "llapi/build_helpers/functional.py": {
+      "sha256": "b32d5370e9bc2c94dc0b1210379a598e0e54a4d2b34b701c91a7fbaea60b4ac8",
+      "reference_sha256": "815056a3facde977ae340c45e4e1fb9fe13c9bd43cc3240c01c9ee7002cea680"
+    },
+    "llapi/build_helpers/latest_upstream.py": {
+      "sha256": "63bc472e60a0800a8197cf4dbb872181d3787051e309222b1ba2f6549179a3f3",
+      "reference_sha256": "4128f6a9c8a0a0c165df9c5328180895ec4da7d7c41b8af0a6ab02127bc31bf8"
+    },
+    "llapi/build_helpers/quartus_runner.py": {
+      "sha256": "e5f02e26aa24d91ebc4716f038df45231271ebe76fdd72109a39dd674e52b824",
+      "reference_sha256": "c4d22f784abe6cb19c93f3907d97d96d1f0137a0293280b18a196d773c1eb57e"
+    },
+    "llapi/build_helpers/test_evidence.py": {
+      "sha256": "2400188534caa043dbe77ca4e859a73f7a81592523bf0456a5422deb0c51661d",
+      "reference_sha256": "74e8c5e9a6c3d41af12c19177a8b797f8c2e26cb5fed80fbf5e9f8f4322503b2"
+    },
+    "llapi/build_helpers/test_functional.py": {
+      "sha256": "4acfd68984ae337d374d9818e9df8e65695aa22f284d4ab7d7c67ce2537d969d",
+      "reference_sha256": "fe6ccc47f0429d3bf816c437ef50b7609f4d047abc837073af3b77cb05114175"
+    },
+    "llapi/build_helpers/test_latest_upstream.py": {
+      "sha256": "faad141bcbb101ce1238c756c174a5b275da9076e2ada8476ebc7f85d762d741",
+      "reference_sha256": "9896cc0c08ae65ec71c6e5a31c0e98912bb24fe899eebdba2e00724d9b7fa074"
+    },
+    "llapi/build_helpers/test_quartus_runner.py": {
+      "sha256": "d7f74cf538bcd299029050f3b3e4744d5336912b6cba7992d661389b10affbec",
+      "reference_sha256": "63524e654a81ec7cfec6bad8c2d13862cfffe12cca4fd8618e82d6bbf43f0ec6"
+    }
+  },
+  "acceptance_not_inherited": true,
+  "adaptation_notes": [
+    "Astrocade source/revision names and native paths",
+    "Reference commit is separate from legacy_llapi_commit:null; only official Astrocade upstream ancestry required",
+    "12 functional suites and every active native source hashed",
+    "Two raw30 mailboxes;66 strict netbounds",
+    "Native source/QIP selects Quartus17.0.2; same immutable compiler version/evidence gates",
+    "No weakening of timing/constraints/source immutability/physical/hardware acceptance"
+  ]
+}
