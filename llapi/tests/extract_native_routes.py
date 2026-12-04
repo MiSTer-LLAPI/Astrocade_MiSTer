@@ -79,6 +79,9 @@ def extract(root: Path, destination: Path):
             original_edition = b'LAST_QUARTUS_VERSION "17.0.2 Standard Edition"'
             assert expected.count(original_edition) == 1
             expected = expected.replace(original_edition, b'LAST_QUARTUS_VERSION "17.0.2 Lite Edition"', 1)
+            original_seed = b'set_global_assignment -name SEED 1\r\n'
+            assert expected.count(original_seed) == 1
+            expected = expected.replace(original_seed, b'set_global_assignment -name SEED 2\r\n', 1)
         assert (root / name).read_bytes() == expected, "Native file changed: " + name
     qip = (root / "files.qip").read_bytes()
     assert qip.startswith(git_source(root, "files.qip")), "Original QIP prefix changed"
@@ -147,6 +150,6 @@ endmodule
             "native_top_restored_byte_exact": True,
             "native_files_compared": files,
             "canonical_files_compared": list(CANONICAL),
-            "qsf_change": "Only the LAST_QUARTUS_VERSION Standard-to-Lite label",
+            "qsf_change": "Only the LAST_QUARTUS_VERSION Standard-to-Lite label and explicit fitter SEED 1 to 2 attempt",
             "simulation_only_translation": "Two zero unpacked-array initializers become equivalent initial loops; four procedural paddle wires become reg in the fixture only. Native source unchanged.",
             "generated_sha256": hashlib.sha256(emitted.encode()).hexdigest()}
