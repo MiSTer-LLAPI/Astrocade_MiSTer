@@ -37,7 +37,9 @@ O core original libertava `USER_OUT`; a integração acrescenta um único seleto
 
 ## Estado e validação
 
-Esta entrega contém fonte, simulações e uma receita de CI. Não contém um RBF novo e não realizou Quartus nem testes físicos locais. A eventual distribuição continua destinada a **`_SNAC+LLAPI Enhanced/_Experimental`**, preservando os cores clássicos.
+Esta revisão é uma tentativa de compilação com a disposição física `SEED 2`, ainda sem RBF correspondente. A revisão anterior, com `SEED 1`, gerou um RBF no [run 47442271150](https://github.com/MiSTer-LLAPI/Astrocade_MiSTer/actions/runs/47442271150), mas o timing multicorner mediu uma violação de hold de **−0,020 ns**, com TNS **−0,020 ns**, no canto Fast 1100mV 100C. O caminho pertence à instrumentação JTAG `sld_hub:auto_hub`, entre `irf_reg[12][4]` e `shadow_irf_reg[12][4]`. A compilação, o STA nativo, a leitura das constraints e os testes funcionais passaram; o timing global continuou reprovado.
+
+A nova tentativa altera apenas o seed do fitter, de 1 para 2, e atualiza a validação exata dessa escolha. A lógica RTL, os relógios, as constraints e os limites de aceitação permanecem iguais. Não é uma garantia de correção; será preciso verificar o novo relatório. Não há pesquisa automática de seeds. Os artefactos e o diagnóstico anteriores são preservados. Não houve ensaios físicos; a eventual distribuição continua destinada a **`_SNAC+LLAPI Enhanced/_Experimental`**, preservando os cores clássicos.
 
 A suite funcional cobre os 256 IDs, as quatro escolhas por porta, os 256 valores de dial, o menu/Guide, quatro jogadores USB, 18 teclas, cinco opções de paddle, a troca de jogadores, relatórios seriais reais nos dois pares de pinos e a passagem atómica entre relógios. O teste extrai o circuito de entrada do próprio top; duas inicializações de arrays e uma declaração procedural têm apenas uma tradução equivalente na cópia de simulação para compatibilidade com Icarus. A fonte nativa fica intacta.
 

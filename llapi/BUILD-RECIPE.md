@@ -22,11 +22,32 @@ physical CDC approval or physical controller test is implied by these files.
   byte-identical to the official source. Functional CDC simulations use two
   different destination clock periods and do not assert physical timing closure.
 
-The one explicit native QSF edit changes only `LAST_QUARTUS_VERSION` from
-`17.0.2 Standard Edition` to `17.0.2 Lite Edition`. All other bytes, device,
-temperature limits (-40..100 C), optimization settings, native timing exceptions,
+The two explicit native QSF edits change `LAST_QUARTUS_VERSION` from
+`17.0.2 Standard Edition` to `17.0.2 Lite Edition` and the fitter `SEED` from 1
+to 2. All other bytes, device, temperature limits (-40..100 C), optimization settings, native timing exceptions,
 PLLs and machine files remain unchanged. The scoped mailbox additions live in
 `files.qip` and `rtl/llapi_cdc.sdc`; they do not disable optimization globally.
+
+## One bounded placement retry
+
+The preceding seed-1 source, commit
+`05d77d6e6da28346de92e656177fcb7a85a62922`, produced an experimental RBF in
+[run 47442271150](https://github.com/MiSTer-LLAPI/Astrocade_MiSTer/actions/runs/47442271150).
+Compilation, the native STA, both SDC reads and the functional gates passed.
+The separate multicorner STA measured one negative hold row: **-0.020 ns slack
+and -0.020 ns TNS**, Fast 1100mV 100C, `altera_reserved_tck`. The original
+path runs inside generated `sld_hub:auto_hub` JTAG instrumentation from
+`irf_reg[12][4]` to `shadow_irf_reg[12][4]`; neither endpoint is LLAPI logic.
+
+The original Fitter already used multi-corner optimization, hold optimization
+for All Paths, and Standard Fit. Merely enabling the corresponding defaults
+would not change that implementation. This revision tries seed 2 once to obtain
+a different placement/routing result; it does not claim that the violation is
+fixed. The RTL, all clocks, the SDCs and every acceptance threshold stay exact.
+There is no JTAG false path, changed clock constraint, timing waiver or automated
+seed sweep. The complete functional/source gates run again because the QSF hash
+changed. A new original multicorner report must establish the result; if it still
+fails, retain the diagnostic and the unresolved timing status.
 
 ## Execute in a clean committed checkout
 

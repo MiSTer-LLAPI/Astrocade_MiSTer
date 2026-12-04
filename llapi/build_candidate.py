@@ -122,8 +122,11 @@ def preflight(revision):
     upstream_qsf = subprocess.check_output(["git", "show", UPSTREAM_SHA + ":Astrocade.qsf"], cwd=ROOT)
     original_edition = b'LAST_QUARTUS_VERSION "17.0.2 Standard Edition"'
     build_edition = b'LAST_QUARTUS_VERSION "17.0.2 Lite Edition"'
-    if upstream_qsf.count(original_edition) != 1 or (ROOT / "Astrocade.qsf").read_bytes() != upstream_qsf.replace(original_edition, build_edition, 1):
-        raise RuntimeError("Astrocade QSF differs from upstream beyond the explicit Standard-to-Lite declaration")
+    original_seed = b'set_global_assignment -name SEED 1\r\n'
+    build_seed = b'set_global_assignment -name SEED 2\r\n'
+    expected_qsf = upstream_qsf.replace(original_edition, build_edition, 1).replace(original_seed, build_seed, 1)
+    if upstream_qsf.count(original_edition) != 1 or upstream_qsf.count(original_seed) != 1 or (ROOT / "Astrocade.qsf").read_bytes() != expected_qsf:
+        raise RuntimeError("Astrocade QSF differs from upstream beyond the explicit Standard-to-Lite declaration and SEED 1 to 2 attempt")
     qsf = (ROOT / "Astrocade.qsf").read_text()
     for setting, value in (("MIN_CORE_JUNCTION_TEMP", "-40"), ("MAX_CORE_JUNCTION_TEMP", "100")):
         if not re.search(r"^\s*set_global_assignment\s+-name\s+" + setting + r'\s+"?' + value + r'"?\s*$', qsf, re.M):
@@ -154,7 +157,8 @@ def build_candidate(revision, output, functional_receipt=None):
         "llapi_default_on": True, "osd_banner": "LLAPI 1.2 - Default On",
         "driver_sha256": DRIVER_SHA256, "adapter_sha256": ADAPTER_SHA256,
         "driver_verified": False, "latest_upstream_passed": False, "functional_passed": False,
-        "reviewed_qsf_change": "Only LAST_QUARTUS_VERSION: 17.0.2 Standard Edition to 17.0.2 Lite Edition; all other native bytes preserved",
+        "reviewed_qsf_change": "Only LAST_QUARTUS_VERSION: 17.0.2 Standard Edition to 17.0.2 Lite Edition, and fitter SEED 1 to 2; all other native bytes preserved",
+        "placement_seed": 2,
         "build_image": BUILD_IMAGE, "expected_build_image": BUILD_IMAGE,
         "reported_build_image": os.environ.get("BUILD_IMAGE"),
         "compiler_version_passed": False,

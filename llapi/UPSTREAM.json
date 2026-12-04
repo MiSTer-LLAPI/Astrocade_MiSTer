@@ -28,7 +28,7 @@
     "physical_full_path_all_corner_status": "pending"
   },
   "destination": "_SNAC+LLAPI Enhanced/_Experimental",
-  "qsf_change": "Only LAST_QUARTUS_VERSION changes from17.0.2 Standard Edition to17.0.2 Lite Edition; native source is otherwise preserved outside the reviewed top/QIP additions.",
+  "qsf_change": "Only LAST_QUARTUS_VERSION changes from 17.0.2 Standard Edition to 17.0.2 Lite Edition, and fitter SEED changes from 1 to 2; all other native QSF bytes are preserved.",
   "quartus_contract": {
     "version": "17.0.2 Build 602 Lite Edition",
     "image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce"
@@ -39,5 +39,21 @@
   "publication": "not_performed",
   "legacy_llapi_commit": null,
   "default_llapi_enabled": true,
-  "osd_banner": "LLAPI 1.2 - Default On"
+  "osd_banner": "LLAPI 1.2 - Default On",
+  "placement_retry": {
+    "seed": 2,
+    "previous_seed": 1,
+    "previous_source_commit": "05d77d6e6da28346de92e656177fcb7a85a62922",
+    "previous_source_tree": "253e3ad6d550203d77197552daedd653658afdfe",
+    "previous_run_id": 47442271150,
+    "previous_multicorner_hold_slack_ns": -0.02,
+    "previous_multicorner_hold_tns_ns": -0.02,
+    "previous_failing_corner": "Fast 1100mV 100C Model",
+    "previous_failing_clock": "altera_reserved_tck",
+    "previous_path_classification": "Quartus-generated SLD/JTAG instrumentation",
+    "previous_report_sha256": "1ae6aec57240f8bdb68dd3df601f0ba9cebc091ce1858819a969702dff877e56",
+    "rtl_clocks_sdc_and_acceptance_thresholds_changed": false,
+    "bounded_retry_count": 1,
+    "result": "pending_new_build"
+  }
 }
