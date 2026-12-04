@@ -45,7 +45,14 @@ module emu
 );
 
 assign ADC_BUS  = 'Z;
-assign USER_OUT = '1;
+wire [6:0] llapi_user_out;
+wire [1:0] llapi_input_0 = status[21:20];
+wire [1:0] llapi_input_1 = status[23:22];
+wire llapi_selected = llapi_input_0 != 2'd3 || llapi_input_1 != 2'd3;
+wire llapi_osd;
+wire [1:0] llapi_connected;
+wire [3:0] llapi_guide_state;
+assign USER_OUT = llapi_selected ? llapi_user_out : 7'h7f;
 assign {UART_RTS, UART_TXD, UART_DTR} = 0;
 assign {SD_SCK, SD_MOSI, SD_CS} = 'Z;
 assign {SDRAM_DQ, SDRAM_A, SDRAM_BA, SDRAM_CKE, SDRAM_CLK, SDRAM_DQML, SDRAM_DQMH, SDRAM_nWE, SDRAM_nCAS, SDRAM_nRAS, SDRAM_nCS} = 'Z;
@@ -58,7 +65,7 @@ assign AUDIO_MIX = 0;
 assign LED_USER  = ioctl_download;
 assign LED_DISK  = 0;
 assign LED_POWER = 0;
-assign BUTTONS   = 0;
+assign BUTTONS   = {1'b0, llapi_osd};
 assign VGA_SCALER= 0;
 assign VGA_DISABLE = 0;
 assign HDMI_FREEZE = 0;
@@ -92,6 +99,27 @@ video_freak video_freak
 `include "build_id.v"
 parameter CONF_STR = {
 	"Astrocade;;",
+	"-,LLAPI 1.2 - Default On;",
+	"P1,Controller Inputs;",
+	"P1O[21:20],P1 Input,Bally LLAPI,Analog raw LLAPI,Digital raw LLAPI,USB;",
+	"P1O[23:22],P2 Input,Bally LLAPI,Analog raw LLAPI,Digital raw LLAPI,USB;",
+	"P1-,Select the connected controller;",
+	"P1-,Detection does not select a profile;",
+	"P2,Controller Guide;",
+	"P2-,Sampled before OSD opened:;",
+	"H1H2P2-,P1: USB selected;",
+	"h1H2P2-,P1: No LLAPI report;",
+	"H1h2P2-,P1: Bally ID42;",
+	"h1h2P2-,P1: Other LLAPI;",
+	"H3H4P2-,P2: USB selected;",
+	"h3H4P2-,P2: No LLAPI report;",
+	"H3h4P2-,P2: Bally ID42;",
+	"h3h4P2-,P2: Other LLAPI;",
+	"P2-,Profiles are selected manually;",
+	"P2-,Bally dial uses its native channel;",
+	"P2-,Analog raw maps main X to dial;",
+	"P2-,Digital raw keeps USB paddle;",
+	"P2-,USB keyboard opens the menu;",
 	"-;",
 	"F,BIN;",
 	"-;",
@@ -142,7 +170,7 @@ hps_io #(.CONF_STR(CONF_STR)) hps_io
 
 	.buttons(buttons),
 	.status(status),
-	.status_menumask({en216p}),
+	.status_menumask({11'd0, llapi_guide_state, en216p}),
 
 	.joystick_0(joystick_0),
 	.joystick_1(joystick_1),
@@ -167,10 +195,24 @@ hps_io #(.CONF_STR(CONF_STR)) hps_io
 	.ps2_key(ps2_key)
 );
 
+///////////////////////  LLAPI INPUTS  //////////////////////////////////
+wire [31:0] llapi_joystick0, llapi_joystick1;
+wire [7:0] llapi_dial0, llapi_dial1;
+astrocade_llapi_bridge llapi_bridge (
+    .clk_50(CLK_50M), .clk_core(clk_sys), .reset(reset),
+    .osd_open(OSD_STATUS), .vblank(VBlank),
+    .profile_0(llapi_input_0), .profile_1(llapi_input_1),
+    .user_in(USER_IN), .user_out(llapi_user_out),
+    .usb0(joystick_0), .usb1(joystick_1), .usb_dial0(pd0), .usb_dial1(pd1),
+    .joystick0(llapi_joystick0), .joystick1(llapi_joystick1),
+    .dial0(llapi_dial0), .dial1(llapi_dial1),
+    .osd_chord(llapi_osd), .connected(llapi_connected), .guide_state(llapi_guide_state)
+);
+
 wire       joy_swap = status[7];
 
-wire [31:0] joya = joy_swap ? joystick_1 : joystick_0;
-wire [31:0] joyb = joy_swap ? joystick_0 : joystick_1;
+wire [31:0] joya = joy_swap ? llapi_joystick1 : llapi_joystick0;
+wire [31:0] joyb = joy_swap ? llapi_joystick0 : llapi_joystick1;
 
 wire  [7:0] pd0,pd1,pd2,pd3;
 
@@ -213,8 +255,8 @@ always_comb begin
 	endcase
 end
 
-wire  [7:0] pda  = joy_swap ? pd1 : pd0;
-wire  [7:0] pdb  = joy_swap ? pd0 : pd1;
+wire  [7:0] pda  = joy_swap ? llapi_dial1 : llapi_dial0;
+wire  [7:0] pdb  = joy_swap ? llapi_dial0 : llapi_dial1;
 wire  [7:0] pdc  = pd2;
 wire  [7:0] pdd  = pd3;
 
